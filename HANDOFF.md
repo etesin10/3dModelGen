@@ -80,7 +80,13 @@ Nota: HuggingFace limita cada conexion a ~1 MB/s; el script usa 16 conexiones en
   - [ ] Opcional: importacion automatica a un proyecto Unreal (UnrealEditor-Cmd + Python) para la demo.
   - [ ] Opcional: incluir la descripcion `.txt` lateral de una imagen en el prompt de edicion de FLUX.
 - Retomar desde una malla ya hecha (sin regenerar): `pipeline.py --archivo X.txt --malla 03_malla_bruta/X.glb --referencia 02_referencia/X/ref_1.png`.
-## 7. Comandos utiles
+## 7. Repositorio y VS Code
+- Repo: https://github.com/etesin10/3dModelGen (rama `main`). La carpeta `Desktop\Pipeline3D` ES el clon.
+  `.gitignore` deja fuera `.venv`, modelos, entradas/salidas y logs.
+- VS Code: `.vscode/tasks.json` (Ctrl+Shift+B procesa todo; "Run Task" para archivo abierto, vigilar, ComfyUI),
+  `launch.json` (F5 depura `pipeline.py` con el venv), `settings.json` (interprete `.venv`).
+
+## 8. Comandos utiles
 ```
 cd C:\Users\ETE\Desktop\Pipeline3D
 .venv\Scripts\python.exe scripts\pipeline.py --archivo cofre_tesoro.txt
