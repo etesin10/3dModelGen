@@ -86,6 +86,9 @@ Nota: HuggingFace limita cada conexion a ~1 MB/s; el script usa 16 conexiones en
 - VS Code: `.vscode/tasks.json` (Ctrl+Shift+B procesa todo; "Run Task" para archivo abierto, vigilar, ComfyUI),
   `launch.json` (F5 depura `pipeline.py` con el venv), `settings.json` (interprete `.venv`).
 
+- Hay dos clones del mismo repo y los dos funcionan: `Desktop\Pipeline3D` y `Desktop\SC\3dModelGen` (cada uno con su `.venv`; modelos y ComfyUI son compartidos por rutas absolutas en config.yaml). Sincronizar con git pull/push.
+- Todas las tareas y los .cmd pasan por `scripts\py.cmd`, que crea `.venv` e instala requirements.txt si falta (clon nuevo). Tarea "Pipeline3D: instalar entorno (.venv)" para hacerlo a mano; F5 la usa como preLaunchTask.
+
 ## 8. Comandos utiles
 ```
 cd C:\Users\ETE\Desktop\Pipeline3D
