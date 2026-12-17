@@ -9,6 +9,7 @@
       "program": "${workspaceFolder}/scripts/pipeline.py",
       "cwd": "${workspaceFolder}",
       "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "preLaunchTask": "Pipeline3D: instalar entorno (.venv)",
       "console": "integratedTerminal",
       "justMyCode": true
     },
@@ -20,6 +21,7 @@
       "args": ["--archivo", "${file}"],
       "cwd": "${workspaceFolder}",
       "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "preLaunchTask": "Pipeline3D: instalar entorno (.venv)",
       "console": "integratedTerminal",
       "justMyCode": true
     },
@@ -31,6 +33,7 @@
       "args": ["--llm", "ninguno"],
       "cwd": "${workspaceFolder}",
       "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "preLaunchTask": "Pipeline3D: instalar entorno (.venv)",
       "console": "integratedTerminal"
     }
   ]
