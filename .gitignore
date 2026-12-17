@@ -1,0 +1,21 @@
+# Entorno y caches
+.venv/
+__pycache__/
+*.pyc
+
+# Datos de trabajo (se conserva la estructura con .gitkeep)
+01_entrada/*/*
+!01_entrada/*/.gitkeep
+02_referencia/*
+03_malla_bruta/*
+04_listo_unreal/*
+05_procesados/*
+logs/*
+!**/.gitkeep
+
+# Modelos pesados y secretos
+*.safetensors
+*.ckpt
+*.part
+.env
+*.key

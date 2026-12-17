@@ -1,0 +1,66 @@
+{
+  // Ctrl+Shift+B = procesar todo 01_entrada.  Ctrl+Shift+P > "Run Task" para el resto.
+  "version": "2.0.0",
+  "options": { "cwd": "${workspaceFolder}" },
+  "inputs": [
+    { "id": "llm", "type": "pickString", "description": "Cerebro del agente",
+      "options": ["lmstudio", "claude", "ninguno"], "default": "lmstudio" },
+    { "id": "motor", "type": "pickString", "description": "Motor 3D",
+      "options": ["trellis", "hunyuan"], "default": "trellis" }
+  ],
+  "tasks": [
+    {
+      "label": "Pipeline3D: procesar todo 01_entrada",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-u", "scripts/pipeline.py"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pipeline3D: procesar el archivo abierto",
+      "detail": "Abre (o selecciona en el explorador) una imagen o .txt de 01_entrada y ejecuta esta tarea",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-u", "scripts/pipeline.py", "--archivo", "${file}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Pipeline3D: procesar todo eligiendo cerebro y motor",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-u", "scripts/pipeline.py", "--llm", "${input:llm}", "--motor", "${input:motor}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Pipeline3D: vigilar 01_entrada",
+      "detail": "Procesa automaticamente lo que vayas dejando en 01_entrada (para con la papelera del terminal)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-u", "scripts/pipeline.py", "--vigilar"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Pipeline3D: iniciar ComfyUI",
+      "type": "process",
+      "command": "${workspaceFolder}/Iniciar-ComfyUI.cmd",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Pipeline3D: comprobar modelos",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["scripts/descargar_modelos.py", "--comprobar"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Pipeline3D: dibujar grafo LangGraph",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["scripts/pipeline.py", "--grafo"],
+      "problemMatcher": []
+    }
+  ]
+}

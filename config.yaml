@@ -1,0 +1,84 @@
+# ============================================================
+#  Pipeline3D - configuracion
+#  Imagen o texto -> referencia pulida -> modelo 3D -> mid-poly para Unreal
+# ============================================================
+
+# --- Cerebro del agente (revisa calidad y decide reintentos) -------------
+#   claude   : API de Anthropic (necesita ANTHROPIC_API_KEY o `ant auth login`)
+#   lmstudio : modelo local en LM Studio (http://127.0.0.1:1234)
+#   ninguno  : solo reglas fijas, sin IA (siempre funciona)
+# Se puede cambiar al vuelo:  Procesar.cmd --llm claude
+llm:
+  proveedor: lmstudio
+  claude:
+    modelo: claude-opus-5-5
+    esfuerzo: medium
+  lmstudio:
+    url: http://127.0.0.1:1234/v1
+    modelo_texto: google/gemma-4-e4b   # ligero: cabe junto a ComfyUI
+    modelo_vision: google/gemma-4-e4b   # debe aceptar imagenes
+    timeout_s: 180
+
+# --- Motor 3D ---------------------------------------------------------------
+#   trellis : TRELLIS.2 (forma + textura PBR, recomendado en AMD)
+#   hunyuan : Hunyuan3D 2.1 (solo forma; su texturizado no funciona en AMD)
+motor_3d: trellis
+
+agente:
+  max_reintentos_referencia: 2
+  max_reintentos_3d: 2
+  semilla_inicial: 42
+
+referencia:
+  pulir_imagen_entrada: true   # false = usar la imagen tal cual
+  resolucion: 1024
+  pasos: 4                     # FLUX.2 Klein distilled
+
+mid_poly:
+  triangulos_objetivo: 25000   # rango aceptado abajo
+  triangulos_min: 15000
+  triangulos_max: 30000
+  remesh_resolucion: 512
+  angulo_suavizado: 60
+
+trellis:
+  resolucion_forma: 1024       # 1536 = mas detalle, mas lento
+
+texturas:
+  resolucion: 2048
+
+unreal:
+  altura_cm: 100               # el modelo se escala a esta altura
+  exportar_fbx: true
+  exportar_glb: true
+
+modelos:
+  flux_unet: flux-2-klein-4b-fp8.safetensors
+  flux_text_encoder: qwen_3_4b.safetensors
+  flux_vae: flux2-vae.safetensors
+  birefnet: birefnet.safetensors
+  trellis_unet: trellis_2_int8_convrot.safetensors
+  trellis_clip_vision: dino_v3_L_naf_fp32.safetensors
+  trellis_shape_vae: trellis_2_shape_vae_bf16.safetensors
+  trellis_texture_vae: trellis_2_texture_vae_bf16.safetensors
+  hunyuan_ckpt: hunyuan_3d_v2.1.safetensors
+
+# --- Memoria (unificada CPU/GPU en el EVO-X3) -------------------------------
+# Un LLM grande cargado en LM Studio deja sin memoria a TRELLIS.2. Antes del paso 3D
+# se descargan los modelos de LM Studio y al terminar se vuelven a cargar como estaban.
+memoria:
+  descargar_lmstudio_antes_de_3d: true
+  restaurar_lmstudio_al_final: true
+  lms_exe: C:/Users/ETE/.lmstudio/bin/lms.exe
+
+comfyui:
+  url: http://127.0.0.1:8188
+  output_dir: C:/Users/ETE/AppData/Local/Comfy-Desktop/ComfyUI-Shared/output
+  comando_arranque: '"C:\Users\ETE\Desktop\Pipeline3D\Iniciar-ComfyUI.cmd"'
+  timeout_referencia_s: 600
+  timeout_3d_s: 3600
+
+blender:
+  exe: C:/Program Files/Blender Foundation/Blender 5.2/blender.exe
+  timeout_s: 900
+

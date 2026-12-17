@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": ["${workspaceFolder}/scripts"],
+  "python.terminal.activateEnvironment": true,
+  "files.exclude": { "**/__pycache__": true, ".venv": true },
+  "search.exclude": { "02_referencia": true, "03_malla_bruta": true, "04_listo_unreal": true, "05_procesados": true }
+}
