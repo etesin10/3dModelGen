@@ -247,7 +247,8 @@ def build_graph(ctx: Ctx):
         cmd = [b["exe"], "-b", "--factory-startup", "-P", str(ROOT / "scripts" / "blender_cleanup.py"), "--",
                s["malla_bruta"], str(out_dir), s["nombre"], str(cfg["unreal"]["altura_cm"]),
                str(cfg["mid_poly"]["triangulos_max"]),
-               "1" if cfg["unreal"]["exportar_fbx"] else "0", "1" if cfg["unreal"]["exportar_glb"] else "0"]
+               "1" if cfg["unreal"]["exportar_fbx"] else "0", "1" if cfg["unreal"]["exportar_glb"] else "0",
+               str(cfg["mid_poly"].get("angulo_aristas_duras", 35))]
         ctx.log("  Blender: limpieza y exportacion")
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=b["timeout_s"])
         (D_LOG / f"blender_{s['nombre']}.log").write_text(r.stdout + "\n" + r.stderr, encoding="utf-8")

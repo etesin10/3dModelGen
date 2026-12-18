@@ -38,11 +38,14 @@ mid_poly:
   triangulos_objetivo: 25000   # rango aceptado abajo
   triangulos_min: 15000
   triangulos_max: 30000
-  remesh_resolucion: 512
-  angulo_suavizado: 60
+  remesh_resolucion: 1024      # malla intermedia de la que sale el mid-poly y el normal map
+  suavizado_iter: 2            # Taubin; mas de 3 redondea los cantos
+  reproyectar: 0.5             # 0..1, acerca el remesh a la superficie original de TRELLIS
+  angulo_suavizado: 60         # normales en ComfyUI
+  angulo_aristas_duras: 35     # Blender: aristas por encima de esto quedan duras (weighted normals)
 
 trellis:
-  resolucion_forma: 1024       # 1536 = mas detalle, mas lento
+  resolucion_forma: 1536       # 1024 = mas rapido, menos detalle; max 2048
 
 texturas:
   resolucion: 2048

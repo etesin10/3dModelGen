@@ -80,6 +80,8 @@ Nota: HuggingFace limita cada conexion a ~1 MB/s; el script usa 16 conexiones en
   - [ ] Opcional: importacion automatica a un proyecto Unreal (UnrealEditor-Cmd + Python) para la demo.
   - [ ] Opcional: incluir la descripcion `.txt` lateral de una imagen en el prompt de edicion de FLUX.
 - Retomar desde una malla ya hecha (sin regenerar): `pipeline.py --archivo X.txt --malla 03_malla_bruta/X.glb --referencia 02_referencia/X/ref_1.png`.
+- Acabado hard-surface (2026-12-17 noche): antes la malla salia "plastilina" por smooth_iters=20 en RemeshMesh, decimado midpoint y Blender perdiendo las normales partidas al fusionar vertices. Ahora: TRELLIS upsample 1536, RemeshMesh solid con QEF, 2 pasadas de suavizado, project_back 0.5, resolucion 1024; DecimateMesh QEM con peso en aristas; Blender aplica suavizado por angulo (35) + Weighted Normal. Comparativa en docs/antes_despues_hardsurface.png. Coste: el 3D pasa de ~5 a ~15 min (bajar trellis.resolucion_forma a 1024 si hace falta velocidad).
+
 ## 7. Repositorio y VS Code
 - Repo: https://github.com/etesin10/3dModelGen (rama `main`). La carpeta `Desktop\Pipeline3D` ES el clon.
   `.gitignore` deja fuera `.venv`, modelos, entradas/salidas y logs.

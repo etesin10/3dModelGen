@@ -79,12 +79,19 @@ def _mesh_post(g: G, cfg: dict, raw_mesh_node: str) -> str:
     mp = cfg["mid_poly"]
     info = g.add("GetMeshInfo", mesh=G.o(raw_mesh_node))
     # Las entradas "dynamic combo" van planas con punto: sign_mode + sign_mode.fill ...
+    # Ajustes "hard-surface" (comparados en la malla del tambor): QEF recupera aristas vivas,
+    # solo 2 pasadas de suavizado (20 lo volvia plastilina) y se re-proyecta a la superficie original.
     remesh = g.add("RemeshMesh", mesh=G.o(info), resolution=mp["remesh_resolucion"],
-                   **{"sign_mode": "solid", "sign_mode.fill": 20.0, "sign_mode.qef": False},
-                   band=1.0, project_back=0.0, fix_poles=False, smooth_iters=20,
+                   **{"sign_mode": "solid", "sign_mode.fill": 20.0, "sign_mode.qef": True},
+                   band=1.0, project_back=mp.get("reproyectar", 0.5), fix_poles=False,
+                   smooth_iters=mp.get("suavizado_iter", 2),
                    drop_small_components=0.01, precluster_max_verts=20000000)
+    # Decimado QEM con peso en aristas/pliegues: conserva bordes rectos y cantos al bajar a mid-poly
     dec = g.add("DecimateMesh", mesh=G.o(remesh), target_face_count=mp["triangulos_objetivo"],
-                placement_mode="midpoint")
+                **{"placement_mode": "qem", "placement_mode.line_quadric_weight": 1.0,
+                   "placement_mode.feature_edge_quadric_weight": 10.0,
+                   "placement_mode.feature_edge_min_dihedral_deg": 30.0,
+                   "placement_mode.clamp_v_to_edge": True})
     smooth = g.add("MeshSmoothNormals", mesh=G.o(dec), crease_angle=mp["angulo_suavizado"])
     uv = g.add("UnwrapMesh", mesh=G.o(smooth), segmenter="pec",
                resolution=cfg["texturas"]["resolucion"], padding=2, weld_distance=0.0002)

@@ -103,8 +103,25 @@ base = Vector(((min(c.x for c in coords) + max(c.x for c in coords)) / 2,
 obj.data.transform(__import__("mathutils").Matrix.Translation(-base))
 obj.location = (0, 0, 0)
 obj.data.update()
-for p in obj.data.polygons:
-    p.use_smooth = True
+# Sombreado "hard-surface": suave por angulo (aristas > ANGULO quedan duras) + Weighted Normal
+# (las caras grandes y planas mandan en la normal). Quita el aspecto de "plastilina" que deja
+# fusionar vertices (se pierden las normales partidas que venian de ComfyUI).
+ANGULO = float(argv[7]) if len(argv) > 7 else 35.0
+bpy.ops.object.select_all(action="DESELECT")
+obj.select_set(True)
+bpy.context.view_layer.objects.active = obj
+try:
+    bpy.ops.object.shade_smooth_by_angle(angle=math.radians(ANGULO), keep_sharp_edges=True)
+except Exception:  # Blender antiguo
+    bpy.ops.object.shade_smooth()
+    if hasattr(obj.data, "use_auto_smooth"):
+        obj.data.use_auto_smooth = True
+        obj.data.auto_smooth_angle = math.radians(ANGULO)
+wn = obj.modifiers.new("WeightedNormal", "WEIGHTED_NORMAL")
+wn.mode = "FACE_AREA"
+wn.weight = 50
+wn.keep_sharp = True
+bpy.ops.object.modifier_apply(modifier=wn.name)
 
 # Texturas a disco (para el FBX)
 tex_dir = out_dir / "texturas"
